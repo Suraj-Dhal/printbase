@@ -1,0 +1,58 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "printbase",
+	"main": "src/server.ts",
+	"compatibility_date": "2026-11-30",
+	"workers_dev": true,
+	"routes": [
+		{
+			"pattern": "printbase.in/*",
+			"zone_name": "printbase.in"
+		}
+	],
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "printbase",
+			"database_id": "babcc6ad-b086-442d-92aa-74602bf09314",
+			"migrations_dir": "migrations"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "FILES",
+			"bucket_name": "printbase-private-files"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "SHOP_LIVE",
+				"class_name": "ShopLive"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"ShopLive"
+			]
+		}
+	],
+	"triggers": {
+		"crons": [
+			"*/15 * * * *"
+		]
+	},
+	"vars": {
+		"APP_URL": "https://printbase.in",
+		"SESSION_TTL_SECONDS": "604800"
+	}
+}

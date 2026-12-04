@@ -1,0 +1,33 @@
+{
+  "name": "printbase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run cf-typegen && vite dev",
+    "build": "npm run cf-typegen && vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types",
+    "bootstrap:admin": "node scripts/bootstrap-admin.mjs",
+    "reset:admin-password": "node scripts/reset-admin-password.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "1.170.18",
+    "@tanstack/react-start": "1.168.32",
+    "lucide-react": "^0.575.0",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode.react": "^4.2.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.13.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "wrangler": "4.156.0"
+  }
+}
